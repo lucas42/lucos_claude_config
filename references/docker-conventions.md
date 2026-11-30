@@ -138,7 +138,7 @@ There is no on-host compose file to consult ([ADR-0008](https://github.com/lucas
 
 ## Restart policy
 
-Always set `restart: always` on persistent service containers. Without it, containers stay down after a host reboot or `docker compose stop`. One-shot/batch containers (e.g. ingestors that run to completion) should use `restart: no`.
+Always set `restart: always` on persistent service containers. Without it, containers stay down after a host reboot or Docker daemon restart. One-shot/batch containers (e.g. ingestors that run to completion) should use `restart: no`. Note that `always` also revives a container that was *manually stopped* (`docker stop` / `docker compose stop`) on the next daemon restart; only removing it (`docker compose down` / `docker rm`) keeps it down. This matters for development copies that hold production credentials (lucos#333).
 
 ## Healthchecks
 
