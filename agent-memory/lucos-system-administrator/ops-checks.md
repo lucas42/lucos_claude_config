@@ -5,18 +5,20 @@ Tracks when each check was last run. Format: `check_name: YYYY-MM-DD`
 A check is due if it has no entry here, or if the elapsed time since last_run meets or exceeds its frequency.
 
 ```
-container_status: 2026-11-22
-resource_checks: 2026-11-20
-syslog_review: 2026-11-20
-software_updates: 2026-11-20
-sandbox_drift: 2026-11-20
-repos_dashboard: 2026-11-22
-docker_image_staleness: 2026-10-28
-backup_verification: 2026-10-28
-certificate_expiry: 2026-10-28
+container_status: 2026-11-30
+resource_checks: 2026-11-30
+syslog_review: 2026-11-30
+software_updates: 2026-11-30
+sandbox_drift: 2026-11-30
+repos_dashboard: 2026-11-30
+docker_image_staleness: 2026-11-30
+backup_verification: 2026-11-30
+certificate_expiry: 2026-11-30
 ```
 
 ## Pending follow-ups (check on next run regardless of trigger)
+
+- **2026-11-30 run**: all 9 checks done. Containers clean: avalon 61, xwing 9, salvare 3. Journals unreadable w/o sudo (known). apt: only xwing rpicam/libcamera routine. Resources: avalon disk 28% load 2.3; xwing disk 49% mem avail 444Mi, load 7.6 transient (sampling: pgrep/mplayer start); **salvare disk 86%** (commented on #121). Local VM 65%, /run 1%. Drift: user.name/email in live ~/.gitconfig (mtime 11-26) not in lima.yaml -> raised lucos_agent_coding_sandbox#123. Dashboard zero failing (62). Backups: all 9 lucos_backups /_info checks ok; tracking completes, but logs 2 'No Docker Compose project label' skips for lucos_photos_*_moved-aside-2026-09-16 volumes (not raised; flagged to team-lead). Certs earliest expiry 2027-01-01 (fine). Staleness: nothing stale (otrecorder latest matches Hub; mariadb 11.4.12 matches Hub; lucos_locations_oauth2_proxy v7.15.3 built 2026-06-09, upstream date not verifiable via quay API - not raised).
 
 - **2026-11-22 run**: checks 1+6 only (2-5 due 11-27; 7-9 due ~11-25). Containers clean: avalon 61, xwing 9, salvare 3; none non-Up/unhealthy. Dashboard zero failing (62 repos). No issues raised.
 
