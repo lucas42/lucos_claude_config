@@ -19,11 +19,5 @@ gh-as-agent --app lucos-site-reliability "repos/lucas42/{repo}/issues/{N}/timeli
 | # | date | PR | gap | notes |
 |---|---|---|---|---|
 | 1 | 2026-08-11 | lucas42/lucos_repos#485 | 6d15h | `auto_merge_enabled` 07:11:02Z → last required check (`Analyze (go)`) green 07:14:55Z → `auto_merge_disabled` **07:14:58Z**, both by `lucos-ci[bot]`. Merged 08-17 via the code-reviewer approval path. |
-
-**Ruled out at occurrence 1** (re-run these before concluding anything on occurrence 2): a failing required check (all three green, combined status `success`); the base branch moving (no commit on `main` for 6 hours either side); a push to head (single commit, untouched); a conflict (later merged cleanly from that same commit, no rebase). Mechanism is GitHub-side and **not established** — the timeline records the disable with no reason.
-
-**Why no ticket:** one occurrence in 27.7 days against the build-and-maintain cost of a re-enable job, when detection already exists at 48h. The gap is *response*, not detection — same argument as `lucos/docs/incidents/2026-08-17-backups-python-alpha-charset-normalizer.md` §Stage 6 ("detection worked; response didn't"), which is a merged report, **not an open thread**. Datapoint recorded publicly as a comment on lucas42/lucos_repos#492 so it is discoverable by whoever meets occurrence 2.
-
-**On a second sighting:** the arithmetic changes and a remedy becomes proposable. Note the sibling cause first — a *failed* required check that nothing ever retries (lucas42/lucos_repos#492, a flaky timing test) produces the identical symptom, so confirm which one you have from the timeline before proposing anything.
-
-Related: [[feedback_check_trap_precondition_before_firing]] (`auto_merge: null` alone means nothing), [[feedback_pr_check_merged_field_first]].
+| 2 | 2026-11-29 | lucas42/vue-leaflet-antimeridian#108 | ≥1d4h | enabled 18:53:52Z → required `Analyze (javascript)` green 18:54:34 → disabled **18:54:39** (5s, same shape as #1). DIFFERS from #1: main moved 18:54:20 (#107 merged; both touch package-lock) — so 'base moved' NOT ruled out here. Supervised repo ⇒ code-reviewer approval doesn't merge. Asked sysadmin to rerun the dependabot job 11-30. |
+| 3? | 2026-11-30 | lucas42/lucos_media_seinn#694 | — | disabled 22:43:26Z while `test` was red then being re-run by me (flake seinn#696) — probably a DIFFERENT mechanism (failed check + rerun), don't count it toward the GitHub-side tally without checking. |
