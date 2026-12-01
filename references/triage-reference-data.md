@@ -30,7 +30,7 @@ The **lucOS Issue Prioritisation** project board: https://github.com/users/lucas
 
 | Option | ID | Legacy label equivalent |
 |---|---|---|
-| Critical | `546bd144` | `priority:critical` |
+| Critical | `546bd144` | `priority:critical` — **only** for a production service completely down with users affected now (`~/sandboxes/lucos/docs/priorities.md`). A teammate asking for Critical, or work that feels urgent, doesn't qualify: use High. |
 | High | `a3a12fdd` | `priority:high` |
 | Medium | `f0df2978` | `priority:medium` |
 | Low | `5f866d33` | `priority:low` |
