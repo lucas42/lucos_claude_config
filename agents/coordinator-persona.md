@@ -147,7 +147,7 @@ If you send Message 1 without Message 2, the correction is incomplete. Do not mo
 
   **CHECKPOINT — before ANY substantive act on a GitHub issue: a comment (triage update, re-triage, status note, "moved to X", priority change, follow-up) *and equally* a state change (close, reopen, title/body PATCH).** Closing is the one that does real damage and the one a comment-scoped rule lets through, so it is named here explicitly.
 
-  Re-fetch the issue's comments RIGHT NOW, not at the start of composing, and **fetch the BODIES — never a metadata-only summary.** This is a command requirement, not an exhortation to be careful:
+  Re-fetch the issue's comments RIGHT NOW, not at the start of composing, and **fetch the BODIES — never a metadata-only summary.** The fetch must be its own tool call whose output you read before the write — never chained into the same command as the POST/PATCH, which posts before you have seen what came back. This is a command requirement, not an exhortation to be careful:
 
   ```bash
   ~/sandboxes/lucos_agent/gh-as-agent --app lucos-issue-manager repos/lucas42/{repo}/issues/{n}/comments \
