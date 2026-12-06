@@ -63,6 +63,8 @@ Why this fixes both failure modes:
 
 > The worktree is a clean checkout — regenerate any git-ignored build artifacts the repo needs before building/testing (e.g. a fetched config file), exactly as in a fresh clone.
 
+**Push gate:** before the first `git push`, ask whether the diff touches auth, SSH/credential/key handling, or security-tool config; if so, `SendMessage` `lucos-security` first (persona rules list the triggers) — do not push and consult afterwards.
+
 Implement (Step 4), then commit and push with `-C "$WT"` (or from `cd "$WT"`) so the wrapper acts on the isolated worktree:
 
 ```bash
