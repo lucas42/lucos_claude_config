@@ -5,18 +5,20 @@ Tracks when each check was last run. Format: `check_name: YYYY-MM-DD`
 A check is due if it has no entry here, or if the elapsed time since last_run meets or exceeds its frequency.
 
 ```
-container_status: 2026-12-04
-resource_checks: 2026-11-30
-syslog_review: 2026-11-30
-software_updates: 2026-11-30
-sandbox_drift: 2026-12-04
-repos_dashboard: 2026-12-04
+container_status: 2026-12-11
+resource_checks: 2026-12-11
+syslog_review: 2026-12-11
+software_updates: 2026-12-11
+sandbox_drift: 2026-12-11
+repos_dashboard: 2026-12-11
 docker_image_staleness: 2026-11-30
 backup_verification: 2026-11-30
 certificate_expiry: 2026-11-30
 ```
 
 ## Pending follow-ups (check on next run regardless of trigger)
+
+- **2026-12-11 run**: checks 1-6 done (7-9 due ~12-30). Containers clean: avalon 61, xwing 9, salvare 3. Avalon unattended-upgrades applied docker-ce 29.10.2/containerd 2.4.3 06:46 (first proof #107 origin fix works; all HTTP /_info 200 after). **salvare disk 91%** (commented on #121; past ~90% = High). Journals unreadable (sandbox#99). apt: xwing rpicam, salvare docker pending next unattended run - check they clear. Drift: user.name/email (#123). Dashboard zero failing. Python 3.16.0a2 in arachne_ingestor/dns_sync/media_weightings (commented lucos#273). Closed googlesync_import#297 (alpha). Watch media_metadata_manager#513 (php 8.6.0, tracked #504 there; goes stale 13:03Z).
 
 - **2026-12-04 run**: checks 1+6 due (2-5 due 12-07; 7-9 due ~12-30). Containers clean: avalon 61, xwing 9, salvare 3. Dashboard zero failing (62). Re-checks: salvare disk 85% (#121, awaiting lucas42, High at ~90%); drift still only user.name/email (lucos_agent_coding_sandbox#123); backups /_info all ok, moved-aside volume skips continue (tracked lucos#306). lucos_aithne#364 auto-merge hit transient GraphQL error: re-ran, merged, deployed, pr-sweep done. stale-dependabot-prs still red for lucos_media_metadata_manager#502 only (tracked #504 there).
 
