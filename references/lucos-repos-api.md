@@ -17,7 +17,7 @@ POST https://repos.l42.eu/api/sweep
 
 ## PR Sweep (Dependabot dashboard)
 
-Triggers the **PR sweeper**, which fetches each repo's open PRs (`GET /repos/{repo}/pulls?state=open`) and recomputes the `stale-dependabot-prs` monitoring check (Dependabot PRs open >48h). This is a **separate** sweeper from the audit sweep, on its own 6-hour ticker.
+Triggers the **PR sweeper**, which fetches each repo's open PRs (`GET /repos/{repo}/pulls?state=open`) and recomputes the `stale-dependabot-prs` monitoring check (Dependabot PRs open >6h — `staleDependabotThreshold` in `src/pr_dashboard.go`). This is a **separate** sweeper from the audit sweep, on its own 6-hour ticker.
 
 ```
 POST https://repos.l42.eu/api/pr-sweep
