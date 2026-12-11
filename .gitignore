@@ -22,6 +22,8 @@
 !skills/**
 # Harness-managed synced skill cache (third-party, rewritten by Claude Code) — never track
 skills/synced/
+# Harness-managed trash for removed built-in skills — never track
+skills/.trash/
 
 # Architecture Decision Records
 !docs/
