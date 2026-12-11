@@ -97,6 +97,8 @@
 
 ## Active Projects
 
+- [stale-dependabot-prs is #1 priority](project_stale_dependabot_priority.md) — from 2026-12-11: alert fatigue (SRE) + hands-off auto-updates (architect); related tickets High + top of board
+
 - [avalon disk failure](project_avalon_disk_failure.md) — P1 lucos#294 (2026-09-14): single disk died; data rescued to xwing+salvare `~lucos-agent/emergency-backups-2026-09-14/` (README = restore guide); RESOLVED 2026-09-16 — rebuilt on Trixie, all data recovered. Lesson: check the backup exists before deciding it doesn't (incremental snapshots hide under volume-snapshots/). DNS 10-12 zone-expiry deadline VOID (secondary re-AXFR'd on 10-05 restart; verified by SRE 2026-10-11); disk-write bug lucos_dns#135 FIXED 2026-10-11 (named -u named, dns_secondary#27). SRE watch stopped — ping SRE when avalon is back; routine triage still owed
 
 - [Photos migration](project_photos_migration_prep.md) — COMPLETE 2026-10-29 (#577 + epic #424 closed, key revoked); lucas42 keeps /srv/photos-migration on avalon for reference, deletes it himself (no ticket)
