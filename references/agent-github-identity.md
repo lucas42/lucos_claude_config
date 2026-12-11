@@ -52,7 +52,7 @@ ENDBODY
 )"
 ```
 
-`$(cat <<'ENDBODY' … ENDBODY)` captures the heredoc as a shell variable. The single-quoted delimiter prevents shell expansion of backticks and `$`. Newlines are preserved. For a file-backed body specifically (as opposed to an inline heredoc), the same `--field body=@$BODY_FILE` rule applies — see the callout above. Also **do not use `--field body-file=$FILE`** (silently creates an ignored field, same silent-200 failure shape). See [`issue-creation.md`](issue-creation.md) Pattern B, which is canonical for this; keep the two files in agreement.
+`$(cat <<'ENDBODY' … ENDBODY)` captures the heredoc as a shell variable. The single-quoted delimiter prevents shell expansion of backticks and `$`. Newlines are preserved. For a file-backed body specifically (as opposed to an inline heredoc), the same `--field body=@$BODY_FILE` rule applies — see the callout above. `$BODY_FILE` must be an **absolute** path: the wrappers `cd` into their own directory, so a relative path fails with "no such file". Also **do not use `--field body-file=$FILE`** (silently creates an ignored field, same silent-200 failure shape). See [`issue-creation.md`](issue-creation.md) Pattern B, which is canonical for this; keep the two files in agreement.
 
 **If the body contains curly-brace placeholders** (e.g. `{owner}/{repo}` in prose): `gh api` performs template substitution on these tokens inside field values regardless of shell quoting. When the braces are your own prose, reword to avoid the syntax — use the docs title instead.
 
