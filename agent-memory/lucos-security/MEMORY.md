@@ -25,6 +25,7 @@
 
 ## Accepted Risks / Closed Findings (do not re-raise)
 
+- **Monitoring's read-only GitHub App credential is in dev as well as prod** — lucas42 chose this deliberately (very limited, read-only; fine for agents + laptop). lucos_monitoring#324, 2026-12-11. Revisit only if that App gains write or broader read.
 - **SASL auth-failure background noise on lucos_mail public MX** (93 IPs/11 days) — decided against a volume detector: only 2 non-guessable accounts exist, no rate-limiting to bypass anyway, real exploit path is the already-public leaked hashes (lucos_mail#75/#76), not brute force (lucos_mail#77, 2026-08-19). Deferred idea if revisited post-rotation: successful-login-from-unexpected-IP detector, not a volume/count one.
 - **Vue 2 ReDoS** in vue-leaflet-antimeridian — accepted, no fix without Vue 3 migration (vue-leaflet-antimeridian#4, 2026-03-03).
 - **`principal_class` allowlist absence** in Wave 3/4 consumers — do NOT raise; scope is the sole gate per aithne contract §5 (lucos_aithne#268). See `lucos-aithne-security-architecture.md`.
@@ -94,4 +95,4 @@
 - [lucos_aithne_jsclient security history](lucos-aithne-jsclient-adr-review.md) — ADR-0001 (2026-07-10): kid log-injection, loginUrl open-redirect, verifyToken() scope-gate, all APPROVED after fixes landed (feb511c/ae8ff03/cc2933f). PR #10: `appOrigin` config fixes dead same-origin returnUrl check; 4-consumer rollout COMPLETE (creds#453 my sign-off, notes#464/seinn#559/loganne#568 code-reviewer solo). PR #12: `_setVerifier` removed at library layer (construction-time-only `_verifyFn`). lucas42/lucos#268 (my finding, consumers re-opened the footgun one layer up): RESOLVED — architect's fuller shape (`{middleware}` + `verifySessionToken` only where websocket needs it) adopted across all 4, creds#455 shim closed unmerged/superseded by creds#456 (APPROVED).
 - [lucos_backups dev copy used prod SSH key](risk-lucos-backups-dev-prod-ssh-key-exercised.md) — #442 exercised in practice (14 days of dev runs vs prod); size dev-store creds by every `localcreds` machine, not just agents.
 - [No-PR alert: check job health](lesson-no-pr-alert-check-job-health.md) — stale .nvmrc silently killed loganne's npm updates (2026-12-11)
-- [CircleCI token scoping](reference-circleci-token-scoping.md) — no narrow token; Write reaches everything; webhook redelivery alternative
+- [CircleCI token scoping](reference-circleci-token-scoping.md) — no narrow token; Write reaches everything; redelivery did not re-run a failed pipeline

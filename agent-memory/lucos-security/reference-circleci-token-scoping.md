@@ -6,4 +6,4 @@ metadata:
 ---
 Checked 2026-12-11: API v2 takes personal tokens only. Levels Read/Write/Admin, none limited to a project; Write reaches env vars and likely project settings (undocumented), including fork-secret settings. OAuth-issued tokens expire in 90 days.
 
-**How to apply:** never put a Write token in a service without that risk accepted. Read suffices for polling. For re-triggering CI, GitHub webhook redelivery (App `Webhooks: write`, 3-day window) needs no CircleCI token; untested for failed pipelines. See lucas42/lucos_repos#564.
+**How to apply:** never put a Write token in a service without that risk accepted. Read suffices for polling. Webhook redelivery is not a token-free substitute: tested 2026-12-11 on a failed pipeline: 200 but NO new pipeline (one trial). See lucas42/lucos_repos#564.
